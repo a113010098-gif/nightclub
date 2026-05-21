@@ -1,0 +1,443 @@
+{\rtf1\ansi\ansicpg950\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+<!DOCTYPE html>\
+<html lang="zh-TW" class="scroll-smooth">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>NEON ECLIPSE \uc0\u24187 \u24433 \u38675 \u22812  | \u38914 \u32026 \u35079 \u21512 \u24335 \u39184 \u37202 \u39208 </title>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">\
+    <script>\
+        tailwind.config = \{\
+            theme: \{\
+                extend: \{\
+                    fontFamily: \{\
+                        sans: ['"Noto Sans TC"', 'sans-serif'],\
+                        serif: ['"Playfair Display"', 'serif'],\
+                    \},\
+                    colors: \{\
+                        neon: \{\
+                            pink: '#ff007f',\
+                            blue: '#00f0ff',\
+                            purple: '#9d00ff'\
+                        \},\
+                        dark: '#0a0a0c',\
+                    \}\
+                \}\
+            \}\
+        \}\
+    </script>\
+    <style>\
+        body \{\
+            background-color: #0a0a0c;\
+            color: #ffffff;\
+            overflow-x: hidden;\
+        \}\
+        \
+        /* \uc0\u38675 \u34425 \u25991 \u23383 \u30332 \u20809 \u25928 \u26524  */\
+        .neon-text-pink \{\
+            text-shadow: 0 0 5px #ff007f, 0 0 15px #ff007f, 0 0 30px #ff007f;\
+        \}\
+        .neon-text-blue \{\
+            text-shadow: 0 0 5px #00f0ff, 0 0 15px #00f0ff, 0 0 30px #00f0ff;\
+        \}\
+\
+        /* \uc0\u25353 \u37397 \u38675 \u34425 \u30332 \u20809 \u33287  Hover \u21205 \u30059  */\
+        .neon-btn \{\
+            position: relative;\
+            z-index: 1;\
+            transition: all 0.3s ease;\
+            overflow: hidden;\
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.5), 0 0 20px rgba(255, 0, 127, 0.3);\
+        \}\
+        .neon-btn::before \{\
+            content: '';\
+            position: absolute;\
+            top: 0; left: -100%;\
+            width: 100%; height: 100%;\
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);\
+            transition: left 0.5s ease;\
+            z-index: -1;\
+        \}\
+        .neon-btn:hover::before \{\
+            left: 100%;\
+        \}\
+        .neon-btn:hover \{\
+            box-shadow: 0 0 20px #ff007f, 0 0 40px #ff007f;\
+            transform: translateY(-2px);\
+        \}\
+\
+        /* SVG \uc0\u21205 \u30059  */\
+        .svg-draw \{\
+            stroke-dasharray: 1000;\
+            stroke-dashoffset: 1000;\
+            animation: draw 3s ease-in-out forwards, pulse 2s infinite alternate 3s;\
+        \}\
+        @keyframes draw \{\
+            to \{ stroke-dashoffset: 0; \}\
+        \}\
+        @keyframes pulse \{\
+            0% \{ filter: drop-shadow(0 0 5px #00f0ff) drop-shadow(0 0 10px #00f0ff); opacity: 0.8; \}\
+            100% \{ filter: drop-shadow(0 0 15px #00f0ff) drop-shadow(0 0 30px #00f0ff); opacity: 1; \}\
+        \}\
+\
+        /* \uc0\u28414 \u21205 \u35222 \u24046 \u36914 \u22580 \u21205 \u30059  */\
+        .reveal \{\
+            opacity: 0;\
+            transform: translateY(40px);\
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);\
+        \}\
+        .reveal.active \{\
+            opacity: 1;\
+            transform: translateY(0);\
+        \}\
+        \
+        /* \uc0\u32972 \u26223 \u38620 \u35338 \u32011 \u29702 \u22686 \u21152 \u36074 \u24863  */\
+        .bg-noise \{\
+            position: fixed;\
+            top: 0; left: 0; width: 100vw; height: 100vh;\
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');\
+            opacity: 0.03;\
+            pointer-events: none;\
+            z-index: 9999;\
+        \}\
+\
+        /* \uc0\u28472 \u23652 \u36974 \u32617  */\
+        .image-gradient-overlay \{\
+            background: linear-gradient(to top, #0a0a0c 0%, transparent 100%);\
+        \}\
+    </style>\
+</head>\
+<body class="antialiased selection:bg-neon-pink selection:text-white">\
+    <div class="bg-noise"></div>\
+\
+    <!-- Navigation -->\
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-dark/70 border-b border-white/5" id="navbar">\
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">\
+            <div class="flex justify-between items-center h-20">\
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">\
+                    <!-- \uc0\u23567 \u22411  Logo SVG -->\
+                    <svg width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">\
+                        <polygon points="50,10 90,90 10,90" stroke="#00f0ff" stroke-width="4" fill="none"/>\
+                        <circle cx="50" cy="65" r="15" stroke="#ff007f" stroke-width="4" fill="none"/>\
+                    </svg>\
+                    <span class="font-serif text-2xl tracking-wider text-white">NEON <span class="text-neon-pink">ECLIPSE</span></span>\
+                </div>\
+                <div class="hidden md:flex space-x-8 items-center">\
+                    <a href="#concept" class="text-gray-300 hover:text-neon-blue transition-colors text-sm tracking-widest">\uc0\u26997 \u33268 \u39636 \u39511 </a>\
+                    <a href="#menu" class="text-gray-300 hover:text-neon-blue transition-colors text-sm tracking-widest">\uc0\u24863 \u23448 \u33756 \u21934 </a>\
+                    <a href="#gallery" class="text-gray-300 hover:text-neon-blue transition-colors text-sm tracking-widest">\uc0\u22812 \u24149 \u29694 \u22580 </a>\
+                    <a href="#reserve" class="px-6 py-2 rounded-full border border-neon-pink text-neon-pink hover:bg-neon-pink hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(255,0,127,0.3)]">\uc0\u31435 \u21363 \u35330 \u20301 </a>\
+                </div>\
+            </div>\
+        </div>\
+    </nav>\
+\
+    <!-- Hero Section -->\
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">\
+        <!-- \uc0\u32972 \u26223 \u22294 \u29255 \u33287 \u36974 \u32617  -->\
+        <div class="absolute inset-0 z-0">\
+            <img src="https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&w=1920&q=80" alt="\uc0\u22812 \u24215 \u21543 \u21488 " class="w-full h-full object-cover opacity-40">\
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark/80 to-dark"></div>\
+        </div>\
+\
+        <!-- \uc0\u33521 \u38596 \u21312 \u20839 \u23481  -->\
+        <div class="relative z-10 text-center px-4 w-full max-w-5xl mx-auto flex flex-col items-center">\
+            \
+            <!-- \uc0\u21205 \u30059  SVG Logo (\u22823 \u22411 ) -->\
+            <div class="mb-8 relative">\
+                <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">\
+                    <!-- \uc0\u22806 \u22280 \u30332 \u20809 \u22291  -->\
+                    <circle cx="100" cy="100" r="90" stroke="#ff007f" stroke-width="2" class="svg-draw" opacity="0.5"/>\
+                    <!-- \uc0\u20498 \u19977 \u35282  (\u37202 \u26479 \u24847 \u35937 ) -->\
+                    <polygon points="20,40 180,40 100,160" stroke="#00f0ff" stroke-width="4" class="svg-draw"/>\
+                    <!-- \uc0\u35037 \u39166 \u27874 \u32011  -->\
+                    <path d="M 60 80 Q 100 120 140 80" stroke="#9d00ff" stroke-width="3" stroke-linecap="round" class="svg-draw"/>\
+                </svg>\
+                <!-- \uc0\u20809 \u26248 \u40670 \u32180  -->\
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-neon-blue rounded-full blur-[100px] opacity-30"></div>\
+            </div>\
+\
+            <h1 class="text-5xl md:text-7xl font-bold font-serif mb-4 tracking-tight">\
+                <span class="text-white">\uc0\u27785 \u37257 \u26044 \u20809 \u24433 \u33287 </span>\
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-pink to-neon-purple neon-text-pink">\uc0\u21619 \u34174 \u30340 \u20132 \u38911 </span>\
+            </h1>\
+            <p class="text-lg md:text-2xl text-gray-300 font-light tracking-widest mb-10 max-w-2xl mx-auto">\
+                \uc0\u30333 \u26205 \u30340 \u31934 \u32251 \u39184 \u37202 \u65292 \u40657 \u22812 \u30340 \u29378 \u25918 \u27966 \u23565 \u12290 <br>\
+                \uc0\u22312 \u36889 \u35041 \u65292 \u37323 \u25918 \u20320 \u30340 \u27599 \u19968 \u21515 \u38728 \u39746 \u12290 \
+            </p>\
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">\
+                <a href="#reserve" class="neon-btn bg-neon-pink text-white font-bold py-4 px-12 rounded-full text-lg tracking-widest text-center">\
+                    \uc0\u32034 \u21462 \u20170 \u22812 \u20837 \u22580 \u21048 \
+                </a>\
+                <a href="#menu" class="border border-white/30 text-white hover:border-neon-blue hover:text-neon-blue font-bold py-4 px-12 rounded-full text-lg tracking-widest transition-all duration-300 text-center backdrop-blur-sm bg-white/5">\
+                    \uc0\u25506 \u32034 \u26997 \u33268 \u33756 \u21934 \
+                </a>\
+            </div>\
+        </div>\
+        \
+        <!-- \uc0\u21521 \u19979 \u28414 \u21205 \u25552 \u31034  -->\
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce flex flex-col items-center">\
+            <span class="text-xs tracking-widest text-gray-500 mb-2">SCROLL DOWN</span>\
+            <svg class="w-6 h-6 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>\
+        </div>\
+    </section>\
+\
+    <!-- \uc0\u27010 \u24565 \u21312  (Concept) -->\
+    <section id="concept" class="py-24 relative">\
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">\
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">\
+                <div class="order-2 md:order-1 relative reveal">\
+                    <img src="https://images.unsplash.com/photo-1544025162-8111149c4046?auto=format&fit=crop&w=800&q=80" alt="\uc0\u38914 \u32026 \u29275 \u25490 " class="rounded-lg shadow-[0_0_30px_rgba(255,255,255,0.1)] grayscale-[20%] hover:grayscale-0 transition-all duration-500">\
+                    <div class="absolute -bottom-10 -right-10 w-2/3 border-4 border-neon-blue rounded-lg overflow-hidden hidden md:block">\
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" alt="\uc0\u29305 \u35519 \u35519 \u37202 " class="w-full h-full object-cover">\
+                    </div>\
+                </div>\
+                <div class="order-1 md:order-2 reveal">\
+                    <h2 class="text-neon-blue font-serif text-2xl tracking-[0.3em] mb-2">BISTRO BY DAY. CLUB BY NIGHT.</h2>\
+                    <h3 class="text-4xl md:text-5xl font-bold mb-6">\uc0\u19981 \u21482 \u26159 \u39184 \u37202 \u39208 \u65292 <br>\u26356 \u26159 \u20320 \u30340 <span class="text-neon-pink">\u22812 \u38291 \u27512 \u23660 </span>\u12290 </h3>\
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">\
+                        NEON ECLIPSE \uc0\u39003 \u35206 \u20659 \u32113 \u39184 \u39154 \u30028 \u32218 \u12290 \u26202 \u19978  9 \u40670 \u21069 \u65292 \u25105 \u20497 \u28858 \u24744 \u22857 \u19978 \u31859 \u20854 \u26519 \u32026 \u30340 \u20027 \u24282 \u29305 \u35069 \u26009 \u29702 \u65292 \u25645 \u37197 \u22283 \u38555 \u35519 \u37202 \u22823 \u24107 \u30340 \u23560 \u23660 \u37202 \u21934 \u65292 \u20139 \u21463 \u20302 \u35519 \u22882 \u33775 \u30340 \u21619 \u35258 \u39255 \u23476 \u12290 \
+                    </p>\
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">\
+                        \uc0\u30070 \u26178 \u37912 \u25970 \u38911  10 \u40670 \u65292 \u29128 \u20809 \u26263 \u19979 \u65292 \u37325 \u20302 \u38899 \u38911 \u36215 \u65292 \u31354 \u38291 \u30636 \u38291 \u36681 \u25563 \u28858 \u38914 \u32026 \u30334 \u22823  DJ \u39376 \u22580 \u30340 \u22882 \u33775 \u22812 \u24215 \u12290 \u28961 \u32299 \u25509 \u36556 \u30340 \u23067 \u27138 \u39636 \u39511 \u65292 \u35731 \u24744 \u30340 \u22812 \u26202 \u27794 \u26377 \u20919 \u22580 \u12290 \
+                    </p>\
+                    <div class="flex items-center gap-4">\
+                        <div class="w-12 h-[1px] bg-neon-pink"></div>\
+                        <span class="text-white font-bold tracking-widest text-xl">\uc0\u20170 \u26202 \u65292 \u21029 \u22949 \u21332 \u26044 \u24179 \u20961 \u12290 </span>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- \uc0\u29305 \u33394 \u33756 \u21934  (Menu Highlights) -->\
+    <section id="menu" class="py-24 bg-black relative">\
+        <!-- \uc0\u32972 \u26223 \u35037 \u39166  -->\
+        <div class="absolute top-0 right-0 w-96 h-96 bg-neon-purple/10 rounded-full blur-[120px] pointer-events-none"></div>\
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-neon-blue/10 rounded-full blur-[120px] pointer-events-none"></div>\
+\
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">\
+            <h2 class="text-neon-purple font-serif text-xl tracking-[0.3em] mb-2 uppercase">Signature Experience</h2>\
+            <h3 class="text-4xl md:text-5xl font-bold mb-16 text-white">\uc0\u24863 \u23448 \u30340 <span class="text-neon-blue">\u26997 \u33268 \u39640 \u28526 </span></h3>\
+\
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">\
+                <!-- Card 1 -->\
+                <div class="group relative bg-dark border border-white/10 rounded-2xl overflow-hidden hover:border-neon-pink/50 transition-all duration-300">\
+                    <div class="h-64 overflow-hidden relative">\
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="\uc0\u20027 \u24282 \u26009 \u29702 " class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">\
+                        <div class="absolute inset-0 image-gradient-overlay"></div>\
+                    </div>\
+                    <div class="p-8 relative -mt-16 z-10">\
+                        <div class="w-16 h-16 bg-black rounded-full border border-neon-pink flex items-center justify-center mx-auto mb-4 group-hover:shadow-[0_0_15px_#ff007f] transition-shadow">\
+                            <svg class="w-8 h-8 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>\
+                        </div>\
+                        <h4 class="text-2xl font-bold mb-3 text-white">\uc0\u28961 \u22283 \u30028 \u27861 \u24335 \u21280 \u24515 \u26009 \u29702 </h4>\
+                        <p class="text-gray-400 text-sm">\uc0\u22196 \u36984 A5\u21644 \u29275 \u12289 \u31354 \u36939 \u27963 \u39636 \u29983 \u34836 \u65292 \u20197 \u27861 \u24335 \u26009 \u29702 \u25216 \u27861 \u32080 \u21512 \u22312 \u22320 \u21109 \u26032 \u65292 \u27599 \u19968 \u21475 \u37117 \u26159 \u23565 \u21619 \u34174 \u30340 \u26997 \u33268 \u25361 \u36887 \u12290 </p>\
+                    </div>\
+                </div>\
+\
+                <!-- Card 2 -->\
+                <div class="group relative bg-dark border border-white/10 rounded-2xl overflow-hidden hover:border-neon-blue/50 transition-all duration-300 transform md:-translate-y-8">\
+                    <div class="h-64 overflow-hidden relative">\
+                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80" alt="\uc0\u20998 \u23376 \u35519 \u37202 " class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">\
+                        <div class="absolute inset-0 image-gradient-overlay"></div>\
+                    </div>\
+                    <div class="p-8 relative -mt-16 z-10">\
+                        <div class="w-16 h-16 bg-black rounded-full border border-neon-blue flex items-center justify-center mx-auto mb-4 group-hover:shadow-[0_0_15px_#00f0ff] transition-shadow">\
+                            <svg class="w-8 h-8 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>\
+                        </div>\
+                        <h4 class="text-2xl font-bold mb-3 text-white">\uc0\u29554 \u29518 \u20998 \u23376 \u24494 \u37306 \u29305 \u35519 </h4>\
+                        <p class="text-gray-400 text-sm">\uc0\u19990 \u30028 \u32026 \u35519 \u37202 \u20896 \u36557 \u39376 \u24215 \u65292 \u36939 \u29992 \u20998 \u23376 \u25216 \u34899 \u33287 \u20809 \u24433 \u29305 \u25928 \u65292 \u28858 \u24744 \u23560 \u23660 \u35519 \u35069 \u35222 \u35258 \u33287 \u21619 \u35258 \u30340 \u38617 \u37325 \u24187 \u22659 \u12290 </p>\
+                    </div>\
+                </div>\
+\
+                <!-- Card 3 -->\
+                <div class="group relative bg-dark border border-white/10 rounded-2xl overflow-hidden hover:border-neon-purple/50 transition-all duration-300">\
+                    <div class="h-64 overflow-hidden relative">\
+                        <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&w=800&q=80" alt="DJ \uc0\u27966 \u23565 " class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">\
+                        <div class="absolute inset-0 image-gradient-overlay"></div>\
+                    </div>\
+                    <div class="p-8 relative -mt-16 z-10">\
+                        <div class="w-16 h-16 bg-black rounded-full border border-neon-purple flex items-center justify-center mx-auto mb-4 group-hover:shadow-[0_0_15px_#9d00ff] transition-shadow">\
+                            <svg class="w-8 h-8 text-neon-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>\
+                        </div>\
+                        <h4 class="text-2xl font-bold mb-3 text-white">\uc0\u27785 \u28024 \u24335 \u20809 \u24433 \u27966 \u23565 </h4>\
+                        <p class="text-gray-400 text-sm">\uc0\u21315 \u33836 \u32026  Funktion-One \u38899 \u38911 \u31995 \u32113 \u33287 \u20840 \u26223 \u38647 \u23556 \u29128 \u20809 \u65292 \u28145 \u22812 \u38480 \u23450 \u30334 \u22823  DJ \u39376 \u22580 \u65292 \u25171 \u36896 \u26368 \u29378 \u29105 \u30340 \u27966 \u23565 \u27675 \u22285 \u12290 </p>\
+                    </div>\
+                </div>\
+            </div>\
+        </div>\
+    </section>\
+\
+    <!-- \uc0\u35222 \u35258 \u30059 \u24266  (Gallery) -->\
+    <section id="gallery" class="py-2 relative border-y border-white/10 bg-dark overflow-hidden">\
+        <!-- \uc0\u28961 \u32299 \u28414 \u21205 \u30340 \u29031 \u29255 \u24118  -->\
+        <div class="flex flex-col gap-4">\
+            <!-- Row 1 (\uc0\u21521 \u24038 ) -->\
+            <div class="flex gap-4 w-[200%] animate-[slideLeft_30s_linear_infinite]">\
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" class="h-64 md:h-80 w-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all cursor-pointer">\
+                <img src="https://images.unsplash.com/photo-1572116469696-31de2f175a45?auto=format&fit=crop&w=600&q=80" class="h-64 md:h-80 w-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all cursor-pointer">\
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" class="h-64 md:h-80 w-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all cursor-pointer">\
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" class="h-64 md:h-80 w-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all cursor-pointer">\
+                 <!-- \uc0\u37325 \u35079 \u22294 \u29255 \u20197 \u23526 \u29694 \u28961 \u32299  -->\
+                 <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" class="h-64 md:h-80 w-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all cursor-pointer">\
+                 <img src="https://images.unsplash.com/photo-1572116469696-31de2f175a45?auto=format&fit=crop&w=600&q=80" class="h-64 md:h-80 w-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all cursor-pointer">\
+            </div>\
+        </div>\
+        \
+        <!-- \uc0\u33995 \u22312 \u30059 \u24266 \u19978 \u30340 \u21322 \u36879 \u26126 \u25991 \u23383  -->\
+        <div class="absolute inset-0 flex items-center justify-center bg-black/60 pointer-events-none">\
+            <h2 class="text-6xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-white/5 uppercase tracking-tighter">\
+                The Night is Yours\
+            </h2>\
+        </div>\
+\
+        <style>\
+            @keyframes slideLeft \{\
+                0% \{ transform: translateX(0); \}\
+                100% \{ transform: translateX(-50%); \}\
+            \}\
+        </style>\
+    </section>\
+\
+    <!-- \uc0\u35330 \u20301  / Call To Action (Reservation) -->\
+    <section id="reserve" class="py-32 relative bg-dark">\
+        <!-- \uc0\u38675 \u34425 \u35037 \u39166 \u26694  -->\
+        <div class="absolute inset-4 md:inset-10 border border-white/5 rounded-3xl z-0 pointer-events-none shadow-[inset_0_0_100px_rgba(255,0,127,0.05)]"></div>\
+        \
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center reveal">\
+            <span class="inline-block py-1 px-3 rounded-full border border-neon-blue text-neon-blue text-sm tracking-widest mb-6 bg-neon-blue/10">VIP EXCLUSIVE</span>\
+            <h2 class="text-5xl md:text-6xl font-bold mb-6">\uc0\u38480 \u37327 \u23562 \u27054 \u65292 <br>\u20677 \u29563 \u32102 <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-pink to-neon-purple neon-text-pink">\u25026 \u24471 \u20139 \u21463 \u30340 \u20320 </span>\u12290 </h2>\
+            <p class="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto font-light">\
+                \uc0\u26412 \u36913 \u26411 \u21253 \u24258 \u21363 \u23559 \u38989 \u28415 \u12290 \u28858 \u30906 \u20445 \u24744 \u30340 \u32085 \u20339 \u39636 \u39511 \u65292 \u35531 \u31435 \u21363 \u38928 \u35330 \u24744 \u30340 \u23560 \u23660 \u24109 \u20301 \u12290 \u21152 \u20837 \u26371 \u21729 \u26356 \u20139 \u31070 \u31192 \u25307 \u24453 \u37202 \u33287 \u24555 \u36895 \u36890 \u38364 \u29305 \u27402 \u12290 \
+            </p>\
+            \
+            <form class="max-w-md mx-auto space-y-6 text-left" onsubmit="event.preventDefault(); alert('\uc0\u24863 \u35613 \u24744 \u30340 \u38928 \u35330 \u35531 \u27714 \u65281 \u25105 \u20497 \u30340 \u23560 \u21729 \u23559 \u30433 \u24555 \u33287 \u24744 \u32879 \u32363 \u30906 \u35469 \u12290 ');">\
+                <div>\
+                    <label class="block text-sm text-gray-400 mb-2 tracking-wider">\uc0\u23562 \u22995 \u22823 \u21517 </label>\
+                    <input type="text" class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon-pink transition-colors" placeholder="\uc0\u35531 \u36664 \u20837 \u24744 \u30340 \u22995 \u21517 " required>\
+                </div>\
+                <div class="grid grid-cols-2 gap-4">\
+                    <div>\
+                        <label class="block text-sm text-gray-400 mb-2 tracking-wider">\uc0\u32879 \u32097 \u38651 \u35441 </label>\
+                        <input type="tel" class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon-pink transition-colors" placeholder="09XX-XXX-XXX" required>\
+                    </div>\
+                    <div>\
+                        <label class="block text-sm text-gray-400 mb-2 tracking-wider">\uc0\u38928 \u35330 \u20154 \u25976 </label>\
+                        <select class="w-full bg-black/50 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-neon-pink transition-colors appearance-none">\
+                            <option>1-2 \uc0\u20154  (\u21543 \u21488 )</option>\
+                            <option>3-4 \uc0\u20154  (\u26041 \u26700 )</option>\
+                            <option>5-8 \uc0\u20154  (\u23567 \u21253 \u24258 )</option>\
+                            <option>8\uc0\u20154 \u20197 \u19978  (VIP \u22823 \u21253 \u24258 )</option>\
+                        </select>\
+                    </div>\
+                </div>\
+                <button type="submit" class="w-full neon-btn bg-gradient-to-r from-neon-pink to-neon-purple text-white font-bold py-4 rounded-lg text-xl tracking-[0.2em] mt-4">\
+                    \uc0\u30906 \u35469 \u36865 \u20986 \u38928 \u35330 \
+                </button>\
+                <p class="text-center text-xs text-gray-500 mt-4">* \uc0\u40670 \u25802 \u36865 \u20986 \u34920 \u31034 \u21516 \u24847 \u26412 \u22580 \u25152 \u20043 \u26381 \u35037 \u20736 \u23481 \u35215 \u23450 (Dress Code)\u33287 \u20837 \u22580 \u35215 \u31684 \u12290 </p>\
+            </form>\
+        </div>\
+    </section>\
+\
+    <!-- Footer -->\
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8 relative overflow-hidden">\
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-neon-blue to-transparent opacity-50"></div>\
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">\
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">\
+                <div class="col-span-1 md:col-span-1">\
+                    <div class="flex items-center gap-2 mb-4">\
+                        <span class="font-serif text-xl tracking-wider text-white">NEON <span class="text-neon-pink">ECLIPSE</span></span>\
+                    </div>\
+                    <p class="text-gray-500 text-sm">\uc0\u21488 \u21271 \u24066 \u26368 \u38914 \u32026 \u30340 \u26085 \u22812 \u38617 \u26866 \u23067 \u27138 \u31354 \u38291 \u65292 \u39003 \u35206 \u24744 \u23565 \u39184 \u39154 \u33287 \u27966 \u23565 \u30340 \u25152 \u26377 \u24819 \u20687 \u12290 </p>\
+                </div>\
+                <div>\
+                    <h4 class="text-white font-bold tracking-widest mb-4">\uc0\u29151 \u26989 \u26178 \u38291 </h4>\
+                    <ul class="space-y-2 text-gray-500 text-sm">\
+                        <li>Bistro \uc0\u39184 \u37202 \u26178 \u27573 </li>\
+                        <li class="text-gray-400 mb-2">\uc0\u36913 \u20108 \u33267 \u36913 \u26085  18:00 - 22:00</li>\
+                        <li>Club \uc0\u27966 \u23565 \u26178 \u27573 </li>\
+                        <li class="text-gray-400">\uc0\u36913 \u19977 \u12289 \u20116 \u12289 \u20845  22:00 - 04:00</li>\
+                        <li class="text-neon-pink text-xs mt-2">* \uc0\u36913 \u19968 \u20844 \u20241 </li>\
+                    </ul>\
+                </div>\
+                <div>\
+                    <h4 class="text-white font-bold tracking-widest mb-4">\uc0\u32879 \u32097 \u36039 \u35338 </h4>\
+                    <ul class="space-y-2 text-gray-500 text-sm">\
+                        <li>\uc0\u35330 \u20301 \u23560 \u32218 \u65306 02-8888-9999</li>\
+                        <li>\uc0\u21253 \u24258 \u27965 \u35426 \u65306 0900-111-222</li>\
+                        <li>\uc0\u22320 \u22336 \u65306 \u21488 \u21271 \u24066 \u20449 \u32681 \u21312 \u20449 \u32681 \u36335 \u20116 \u27573  7 \u34399  89 \u27155 </li>\
+                    </ul>\
+                </div>\
+                <div>\
+                    <h4 class="text-white font-bold tracking-widest mb-4">\uc0\u36861 \u36452 \u25105 \u20497 </h4>\
+                    <div class="flex gap-4">\
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-neon-pink hover:shadow-[0_0_10px_#ff007f] transition-all">\
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>\
+                        </a>\
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-neon-purple hover:shadow-[0_0_10px_#9d00ff] transition-all">\
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>\
+                        </a>\
+                    </div>\
+                </div>\
+            </div>\
+            <div class="border-t border-white/5 pt-8 text-center text-gray-600 text-xs">\
+                <p>&copy; 2026 NEON ECLIPSE. \uc0\u26410 \u28415 \u21313 \u20843 \u27506 \u31105 \u27490 \u39154 \u37202 \u12290 \u31105 \u27490 \u37202 \u39381 \u12290 </p>\
+            </div>\
+        </div>\
+    </footer>\
+\
+    <!-- Mobile Sticky CTA (\uc0\u21482 \u22312 \u25163 \u27231 \u29256 \u24213 \u37096 \u22266 \u23450 \u39023 \u31034 ) -->\
+    <div class="fixed bottom-0 left-0 w-full z-50 p-4 md:hidden backdrop-blur-lg bg-black/80 border-t border-white/10">\
+        <a href="#reserve" class="block w-full neon-btn bg-neon-pink text-white text-center font-bold py-3 rounded-lg text-lg tracking-widest">\
+            \uc0\u31435 \u21363 \u35330 \u20301 \
+        </a>\
+    </div>\
+\
+    <!-- JavaScript \uc0\u21205 \u30059 \u25511 \u21046  -->\
+    <script>\
+        // Navbar \uc0\u32972 \u26223 \u28414 \u21205 \u35722 \u21270 \
+        const navbar = document.getElementById('navbar');\
+        window.addEventListener('scroll', () => \{\
+            if (window.scrollY > 50) \{\
+                navbar.classList.add('bg-dark/90', 'shadow-[0_4px_30px_rgba(0,0,0,0.5)]');\
+                navbar.classList.remove('bg-dark/70');\
+            \} else \{\
+                navbar.classList.add('bg-dark/70');\
+                navbar.classList.remove('bg-dark/90', 'shadow-[0_4px_30px_rgba(0,0,0,0.5)]');\
+            \}\
+        \});\
+\
+        // \uc0\u28414 \u21205 \u39023 \u31034 \u21205 \u30059  (Intersection Observer)\
+        const revealElements = document.querySelectorAll('.reveal');\
+        \
+        const revealCallback = (entries, observer) => \{\
+            entries.forEach(entry => \{\
+                if (entry.isIntersecting) \{\
+                    entry.target.classList.add('active');\
+                    observer.unobserve(entry.target); // \uc0\u21205 \u30059 \u21482 \u25773 \u25918 \u19968 \u27425 \
+                \}\
+            \});\
+        \};\
+\
+        const revealOptions = \{\
+            threshold: 0.15, // \uc0\u20803 \u32032 \u36914 \u20837 \u35222 \u21475  15% \u26178 \u35320 \u30332 \
+            rootMargin: "0px 0px -50px 0px"\
+        \};\
+\
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);\
+\
+        revealElements.forEach(el => \{\
+            revealObserver.observe(el);\
+        \});\
+    </script>\
+</body>\
+</html>}
